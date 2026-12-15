@@ -922,7 +922,8 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                 bottomContainer.setVisibility(View.VISIBLE);
             }
             if (bottomShadow != null) {
-                bottomShadow.setVisibility(View.VISIBLE);
+                bottomShadow.setVisibility(
+                        RefreshedStyle.isOn(this) ? View.GONE : View.VISIBLE);
             }
             if (titleContainer != null) {
                 titleContainer.setVisibility(View.VISIBLE);
