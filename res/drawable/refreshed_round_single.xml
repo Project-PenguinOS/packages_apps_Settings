@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:colorControlHighlight"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp">
+    <item
+        android:start="?android:attr/listPreferredItemPaddingStart"
+        android:end="?android:attr/listPreferredItemPaddingEnd">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/refreshed_card" />
+            <corners android:topLeftRadius="@dimen/refreshed_radius_outer" android:topRightRadius="@dimen/refreshed_radius_outer"
+                android:bottomLeftRadius="@dimen/refreshed_radius_outer" android:bottomRightRadius="@dimen/refreshed_radius_outer" />
+        </shape>
+    </item>
+</ripple>

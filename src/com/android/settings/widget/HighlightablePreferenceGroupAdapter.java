@@ -43,6 +43,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.accessibility.AccessibilityUtil;
+import com.android.settings.homepage.RefreshedStyle;
 import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -65,6 +66,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     private final @DrawableRes int mNormalBackgroundRes;
     protected final @Nullable String mHighlightKey;
     private boolean mHighlightRequested;
+    private final boolean mRefreshed;
     protected int mHighlightPosition = RecyclerView.NO_POSITION;
 
     /**
@@ -109,12 +111,18 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         final TypedValue outValue = new TypedValue();
         mNormalBackgroundRes = R.drawable.preference_background;
         mHighlightBackgroundRes = R.drawable.preference_background_highlighted;
+        mRefreshed = RefreshedStyle.isOn(mContext);
     }
 
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
+        if (mRefreshed && SettingsThemeHelper.isExpressiveTheme(mContext)
+                && !Boolean.TRUE.equals(holder.itemView.getTag(R.id.preference_highlighted))) {
+            RefreshedStyle.restyleRow(holder, getRoundCornerDrawableRes(position, false),
+                    getItem(position));
+        }
     }
 
     @VisibleForTesting
@@ -297,7 +305,11 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     private @DrawableRes int getBackgroundRes(int position, boolean isHighlighted) {
         if (SettingsThemeHelper.isExpressiveTheme(mContext)) {
             Log.d(TAG, "[Expressive Theme] get rounded background, highlight = " + isHighlighted);
-            return getRoundCornerDrawableRes(position, false, isHighlighted);
+            final int res = getRoundCornerDrawableRes(position, false, isHighlighted);
+            if (mRefreshed && !isHighlighted && RefreshedStyle.map(res) != 0) {
+                return RefreshedStyle.map(res);
+            }
+            return res;
         } else {
             return (isHighlighted) ? mHighlightBackgroundRes : mNormalBackgroundRes;
         }

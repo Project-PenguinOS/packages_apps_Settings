@@ -98,12 +98,18 @@ public class TopLevelHighlightablePreferenceGroupAdapter extends PreferenceGroup
                 outValue, true /* resolveRefs */);
         mNormalBackgroundRes = outValue.resourceId;
         mHighlightColor = context.getColor(R.color.preference_highlight_color);
+        mRefreshed = com.android.settings.homepage.RefreshedStyle.isOn(context);
     }
+
+    private final boolean mRefreshed;
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
+        if (mRefreshed) {
+            com.android.settings.homepage.RefreshedStyle.tintHomeIcon(holder);
+        }
     }
 
     @VisibleForTesting

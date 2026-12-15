@@ -106,6 +106,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                 ThemeHelper.trySetSuwTheme(this);
             }
         }
+        com.android.settings.homepage.RefreshedStyle.applyTheme(this);
         super.onCreate(savedInstanceState);
         if (isFinishing()) {
             return;

@@ -24,7 +24,10 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
+import android.database.ContentObserver;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.SearchIndexableResource;
 import android.text.TextUtils;
 import android.util.Log;
@@ -85,6 +88,14 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private boolean mScrollNeeded = true;
     private boolean mFirstStarted = true;
     private ActivityEmbeddingController mActivityEmbeddingController;
+
+    private final ContentObserver mStyleObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    if (getActivity() != null) getActivity().recreate();
+                }
+            };
 
     private int declanXafterlifeStyle() {
         return Settings.System.getInt(getContentResolver(), "afl_dashboard_style", 0);
@@ -191,6 +202,8 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     @Override
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
+        getContentResolver().registerContentObserver(
+                Settings.System.getUriFor(RefreshedStyle.KEY), false, mStyleObserver);
         mIsEmbeddingActivityEnabled =
                 ActivityEmbeddingUtils.isEmbeddingActivityEnabled(getContext());
         if (!mIsEmbeddingActivityEnabled) {
@@ -257,6 +270,29 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (declanXafterlifeStyle() == RefreshedStyle.REFRESHED) {
+            setDivider(null);
+            setDividerHeight(0);
+        }
+        final Preference toggles = findPreference(RefreshedTogglesPreference.KEY);
+        if (toggles instanceof RefreshedTogglesPreference) {
+            ((RefreshedTogglesPreference) toggles).refresh();
+        }
+        final Preference hero = findPreference(RefreshedHeroPreference.KEY);
+        if (hero instanceof RefreshedHeroPreference) {
+            ((RefreshedHeroPreference) hero).update();
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        getContentResolver().unregisterContentObserver(mStyleObserver);
+        super.onDestroy();
+    }
+
+    @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         highlightPreferenceIfNeeded();
@@ -290,6 +326,10 @@ private void onSetPrefCard() {
         layoutMapStyle0.put("top_level_support", R.layout.pengu_card_bot);
         int defaultLayoutStyle0 = R.layout.pengu_card_mid;
 
+        if (declanXafterlifeStyle() == RefreshedStyle.REFRESHED) {
+            onSetRefreshedCards(screen);
+            return;
+        }
         applyLayoutsToPreferences(screen, layoutMapStyle0, defaultLayoutStyle0);
 
         for (int i = 0; i < CHANGE_LAYOUT_KEYS.length; i++) {
@@ -302,6 +342,35 @@ private void onSetPrefCard() {
         }
     }
 
+    private void onSetRefreshedCards(PreferenceScreen screen) {
+        Map<String, Integer> map = new HashMap<>();
+        if (screen.findPreference(RefreshedTogglesPreference.KEY) == null) {
+            screen.addPreference(new RefreshedTogglesPreference(getPrefContext()));
+        }
+        final Preference wifiTile = screen.findPreference("internet_settingso");
+        if (wifiTile != null) wifiTile.setVisible(false);
+        if (screen.findPreference(RefreshedHeroPreference.KEY) == null) {
+            screen.addPreference(new RefreshedHeroPreference(getPrefContext()));
+        }
+        map.put(RefreshedHeroPreference.KEY, R.layout.refreshed_hero);
+        map.put(RefreshedTogglesPreference.KEY, R.layout.refreshed_toggles);
+        map.put("top_level_connected_devices", R.layout.refreshed_card_top_connections);
+        map.put("tether_settings", R.layout.refreshed_card_mid);
+        map.put("internet_settings", R.layout.refreshed_card_bot);
+        map.put("top_level_communal", R.layout.refreshed_card_single);
+        map.put("top_level_apps", R.layout.refreshed_card_top_apps);
+        map.put("top_level_priority_modes", R.layout.refreshed_card_bot);
+        map.put("top_level_battery", R.layout.refreshed_card_top_device);
+        map.put("top_level_display", R.layout.refreshed_card_bot);
+        map.put("ftop_level_wallpapers", R.layout.refreshed_card_top_personal);
+        map.put("top_level_emergency", R.layout.refreshed_card_bot);
+        map.put("top_level_accounts", R.layout.refreshed_card_top_accounts);
+        map.put("top_level_about_device", R.layout.refreshed_card_bot);
+        map.put("top_level_support", R.layout.refreshed_card_bot);
+        map.put("top_level_google", R.layout.refreshed_card_mid);
+        applyLayoutsToPreferences(screen, map, R.layout.refreshed_card_mid);
+    }
+
     private void applyLayoutsToPreferences(PreferenceGroup group, Map<String, Integer> layoutMap, int defaultLayout) {
         if (group == null) return;
         for (int i = 0; i < group.getPreferenceCount(); i++) {
@@ -311,7 +380,7 @@ private void onSetPrefCard() {
                 applyLayoutsToPreferences((PreferenceGroup) preference, layoutMap, defaultLayout);
             } else {
                 String key = preference.getKey();
-                if (declanXafterlifeStyle() == 0) {
+                if (declanXafterlifeStyle() != RefreshedStyle.LIST) {
                     int layout = layoutMap.getOrDefault(key, defaultLayout);
                     preference.setLayoutResource(layout);
                 } else {
@@ -345,7 +414,7 @@ private void onSetPrefCard() {
         recyclerView.setVerticalScrollBarEnabled(false);
         recyclerView.setHorizontalScrollBarEnabled(false);
         recyclerView.setPadding(mPaddingHorizontal, 0, mPaddingHorizontal, 0);
-        if (declanXafterlifeStyle() == 0) {
+        if (declanXafterlifeStyle() == RefreshedStyle.CLASSIC) {
             GridLayoutManager layoutManager = new GridLayoutManager(getActivity(), 2);
 
             layoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {

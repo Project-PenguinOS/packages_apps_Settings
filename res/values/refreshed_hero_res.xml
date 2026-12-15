@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <dimen name="refreshed_hero_height">112dp</dimen>
+    <dimen name="refreshed_hero_peek">28dp</dimen>
+    <dimen name="refreshed_hero_gap">10dp</dimen>
+    <string name="refreshed_chip_dark">Dark theme</string>
+    <string name="refreshed_try_this">Try this</string>
+    <string name="refreshed_try_it">Try it</string>
+    <string name="refreshed_not_now">Not now</string>
+    <string name="refreshed_suggest_glass">Liquid Glass &amp; Blur</string>
+    <string name="refreshed_suggest_glass_summary">Glass panels that bend and catch the light</string>
+    <string name="refreshed_suggest_edge">Edge lighting</string>
+    <string name="refreshed_suggest_edge_summary">Light up the screen edges when a notification comes in</string>
+    <string name="refreshed_suggest_wonderland">Wonderland</string>
+    <string name="refreshed_suggest_wonderland_summary">Layered wallpapers that float as you tilt the phone</string>
+    <string name="refreshed_suggest_styles">Panel styles</string>
+    <string name="refreshed_suggest_styles_summary">Give Quick Settings and the volume panel a new look</string>
+    <string name="refreshed_suggest_font">A new font</string>
+    <string name="refreshed_suggest_font_summary">Change the font used everywhere on your phone</string>
+    <string name="refreshed_suggest_colour">Colour engine</string>
+    <string name="refreshed_suggest_colour_summary">Choose how your wallpaper\'s colours become the theme</string>
+    <string name="refreshed_account_hint">Swipe for things to try &#8594;</string>
+</resources>

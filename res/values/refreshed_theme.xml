@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <style name="Refreshed.Overlay" parent="">
+        <item name="android:colorBackground">@color/refreshed_bg</item>
+        <item name="android:colorAccent">@color/refreshed_accent</item>
+        <item name="android:colorControlActivated">@color/refreshed_accent</item>
+    </style>
+</resources>

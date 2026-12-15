@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <color name="refreshed_bg">#FFEDF1F4</color>
+    <color name="refreshed_card">#FFFFFFFF</color>
+    <color name="refreshed_icon_bg">#FFFFE7CF</color>
+    <color name="refreshed_icon">#FF8A4000</color>
+    <color name="refreshed_tile">#FFF27900</color>
+    <color name="refreshed_on_tile">#FF121417</color>
+    <color name="refreshed_label">#FFA84E00</color>
+    <color name="refreshed_accent">#FFF27900</color>
+    <color name="refreshed_switch_off_track">#FFD5DADF</color>
+    <color name="refreshed_thumb_on">#FF121417</color>
+    <color name="refreshed_thumb_off">#FFFFFFFF</color>
+</resources>
