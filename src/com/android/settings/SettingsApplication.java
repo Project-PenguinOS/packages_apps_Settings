@@ -139,6 +139,8 @@ public class SettingsApplication extends Application {
         }
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
+        registerActivityLifecycleCallbacks(
+                new com.android.settings.homepage.RefreshedPalette());
         SettingsViewOverscroll.install(this);
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);

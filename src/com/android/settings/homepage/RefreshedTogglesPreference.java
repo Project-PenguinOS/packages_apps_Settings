@@ -88,7 +88,7 @@ public class RefreshedTogglesPreference extends Preference {
 
         final WifiManager wifi = c.getSystemService(WifiManager.class);
         final boolean wifiOn = wifi != null && wifi.isWifiEnabled();
-        bind(holder.findViewById(R.id.refreshed_chip_1), R.drawable.refreshed_ic_wifi,
+        bindChip(holder.findViewById(R.id.refreshed_chip_1), R.drawable.refreshed_ic_wifi,
                 R.string.refreshed_chip_wifi, wifiOn, wifiOn ? wifiState(wifi) : null,
                 v -> {
                     if (wifi != null) wifi.setWifiEnabled(!wifi.isWifiEnabled());
@@ -99,7 +99,7 @@ public class RefreshedTogglesPreference extends Preference {
         final BluetoothManager bm = c.getSystemService(BluetoothManager.class);
         final BluetoothAdapter bt = bm != null ? bm.getAdapter() : null;
         final boolean btOn = bt != null && bt.isEnabled();
-        bind(holder.findViewById(R.id.refreshed_chip_2), R.drawable.refreshed_ic_bluetooth,
+        bindChip(holder.findViewById(R.id.refreshed_chip_2), R.drawable.refreshed_ic_bluetooth,
                 R.string.refreshed_chip_bluetooth, btOn, null,
                 v -> {
                     if (bt != null) {
@@ -112,7 +112,7 @@ public class RefreshedTogglesPreference extends Preference {
         final UiModeManager ui = c.getSystemService(UiModeManager.class);
         final boolean darkOn = (c.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        bind(holder.findViewById(R.id.refreshed_chip_3), R.drawable.refreshed_ic_dark,
+        bindChip(holder.findViewById(R.id.refreshed_chip_3), R.drawable.refreshed_ic_dark,
                 R.string.refreshed_chip_dark, darkOn, null,
                 v -> {
                     if (ui != null) ui.setNightModeActivated(!darkOn);
@@ -121,7 +121,7 @@ public class RefreshedTogglesPreference extends Preference {
 
         final NotificationManager nm = c.getSystemService(NotificationManager.class);
         final boolean dndOn = nm != null && nm.getZenMode() != Settings.Global.ZEN_MODE_OFF;
-        bind(holder.findViewById(R.id.refreshed_chip_4), R.drawable.refreshed_ic_dnd,
+        bindChip(holder.findViewById(R.id.refreshed_chip_4), R.drawable.refreshed_ic_dnd,
                 R.string.refreshed_chip_dnd, dndOn, null,
                 v -> {
                     if (nm != null) {
@@ -135,10 +135,10 @@ public class RefreshedTogglesPreference extends Preference {
                 new Intent("android.settings.ZEN_MODE_SETTINGS"));
     }
 
-    private void bind(View chip, int icon, int name, boolean on, String state,
+    static void bindChip(View chip, int icon, int name, boolean on, String state,
             View.OnClickListener toggle, Intent open) {
         if (chip == null) return;
-        final Context c = getContext();
+        final Context c = chip.getContext();
         final int bg = c.getColor(on ? R.color.refreshed_tile : R.color.refreshed_card);
         final int fg = c.getColor(on ? R.color.refreshed_on_tile : R.color.refreshed_chip_off_fg);
         final String stateText = !TextUtils.isEmpty(state) ? state
@@ -158,7 +158,7 @@ public class RefreshedTogglesPreference extends Preference {
         chip.setContentDescription(c.getString(name));
         chip.setStateDescription(stateText);
         chip.setOnClickListener(toggle);
-        chip.setOnLongClickListener(v -> {
+        chip.setOnLongClickListener(open == null ? null : v -> {
             try {
                 v.getContext().startActivity(open);
             } catch (Exception ignored) {

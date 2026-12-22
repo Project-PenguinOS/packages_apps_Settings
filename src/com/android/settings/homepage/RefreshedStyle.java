@@ -11,6 +11,9 @@ import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.provider.Settings;
 import android.util.TypedValue;
@@ -26,6 +29,10 @@ import androidx.preference.PreferenceViewHolder;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
+
+import com.android.settingslib.graph.SignalDrawable;
+import com.android.settingslib.safetycenter.SafetySourcePreference;
+import com.android.settingslib.widget.MainSwitchBar;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
 
@@ -82,8 +89,22 @@ public final class RefreshedStyle {
             return;
         }
 
+        final View mainSwitch = holder.findViewById(
+                com.android.settingslib.widget.mainswitch.R.id.settingslib_main_switch_bar);
+        if (mainSwitch instanceof MainSwitchBar) {
+            tintMainSwitch((MainSwitchBar) mainSwitch);
+            return;
+        }
+
         final int res = map(settingsLibRes);
-        tintIcon(holder, context, /* circle= */ res != 0);
+        if (res != 0) {
+            fillIcon(holder, preference);
+        }
+        if (!(preference instanceof SafetySourcePreference) || preference.getIcon() == null) {
+            tintIcon(holder, context, /* circle= */ res != 0);
+        } else {
+            clearIcon(holder);
+        }
         tintSwitch(holder, context);
         if (res == 0) {
             return;
@@ -140,6 +161,54 @@ public final class RefreshedStyle {
         tintIcon(holder, holder.itemView.getContext(), false);
     }
 
+    private static void clearIcon(PreferenceViewHolder holder) {
+        final View view = holder.findViewById(android.R.id.icon);
+        if (view instanceof ImageView && view.getTag(R.id.refreshed_icon_size) != null) {
+            final int[] orig = (int[]) view.getTag(R.id.refreshed_icon_size);
+            final ViewGroup.LayoutParams lp = view.getLayoutParams();
+            ((ImageView) view).setImageTintList(null);
+            view.setBackground(null);
+            view.setPadding(0, 0, 0, 0);
+            lp.width = orig[0];
+            lp.height = orig[1];
+            view.setLayoutParams(lp);
+        }
+    }
+
+    private static void fillIcon(PreferenceViewHolder holder, Preference preference) {
+        final View view = holder.findViewById(android.R.id.icon);
+        if (!(view instanceof ImageView) || (view.getVisibility() == View.VISIBLE
+                && ((ImageView) view).getDrawable() != null
+                && !(((ImageView) view).getDrawable() instanceof ColorDrawable))) {
+            return;
+        }
+        final int icon = view.getVisibility() == View.VISIBLE
+                && ((ImageView) view).getDrawable() instanceof ColorDrawable
+                ? R.drawable.refreshed_ic_dark : RefreshedPages.iconFor(preference);
+        if (icon == 0) {
+            return;
+        }
+        ((ImageView) view).setImageResource(icon);
+        view.setVisibility(View.VISIBLE);
+        final View frame = holder.findViewById(androidx.preference.R.id.icon_frame);
+        if (frame != null) {
+            frame.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private static boolean isPlainLayers(Drawable d) {
+        if (!(d instanceof LayerDrawable)) {
+            return false;
+        }
+        final LayerDrawable layers = (LayerDrawable) d;
+        for (int i = 0; i < layers.getNumberOfLayers(); i++) {
+            if (layers.getDrawable(i) instanceof SignalDrawable) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static void tintIcon(PreferenceViewHolder holder, Context context, boolean circle) {
         final View view = holder.findViewById(android.R.id.icon);
         if (!(view instanceof ImageView) || "refreshed_tile".equals(view.getTag())) {
@@ -148,7 +217,7 @@ public final class RefreshedStyle {
         final ImageView icon = (ImageView) view;
         final Drawable d = icon.getDrawable();
         final boolean symbol = d != null && !(d instanceof BitmapDrawable)
-                && !(d instanceof AdaptiveIconDrawable);
+                && !(d instanceof AdaptiveIconDrawable) && !isPlainLayers(d);
         icon.setImageTintList(symbol
                 ? ColorStateList.valueOf(context.getColor(R.color.refreshed_icon)) : null);
         if (!circle) {
@@ -182,6 +251,44 @@ public final class RefreshedStyle {
             return;
         }
         tintSwitchView((MaterialSwitch) view);
+    }
+
+    public static void tintMainSwitch(MainSwitchBar bar) {
+        final Context context = bar.getContext();
+        final int[][] states = {{android.R.attr.state_activated}, {}};
+        final View frame = bar.findViewById(
+                com.android.settingslib.widget.mainswitch.R.id.frame);
+        if (frame != null) {
+            frame.setBackgroundTintList(new ColorStateList(states, new int[] {
+                    context.getColor(R.color.refreshed_tile),
+                    context.getColor(R.color.refreshed_card)}));
+            frame.setBackgroundTintMode(PorterDuff.Mode.SRC);
+        }
+        final ColorStateList text = new ColorStateList(states, new int[] {
+                context.getColor(R.color.refreshed_on_tile),
+                context.getColor(R.color.refreshed_chip_off_fg)});
+        for (int id : new int[] {com.android.settingslib.widget.mainswitch.R.id.switch_text,
+                com.android.settingslib.widget.mainswitch.R.id.switch_summary}) {
+            final View view = bar.findViewById(id);
+            if (view instanceof TextView) {
+                ((TextView) view).setTextColor(text);
+            }
+        }
+        final View sw = bar.findViewById(android.R.id.switch_widget);
+        if (sw instanceof MaterialSwitch) {
+            final MaterialSwitch s = (MaterialSwitch) sw;
+            tintSwitchView(s);
+            final int[][] checked = {{android.R.attr.state_checked}, {}};
+            s.setTrackTintList(new ColorStateList(checked, new int[] {
+                    context.getColor(R.color.refreshed_on_tile),
+                    context.getColor(R.color.refreshed_switch_off_track)}));
+            s.setThumbTintList(new ColorStateList(checked, new int[] {
+                    context.getColor(R.color.refreshed_tile),
+                    context.getColor(R.color.refreshed_thumb_off)}));
+            s.setThumbIconTintList(new ColorStateList(checked, new int[] {
+                    context.getColor(R.color.refreshed_on_tile),
+                    context.getColor(R.color.refreshed_switch_off_track)}));
+        }
     }
 
     public static void tintSwitchView(MaterialSwitch sw) {

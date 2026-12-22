@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="refreshed_tile_mobile_data">Mobile data</string>
+    <string name="refreshed_tile_airplane">Aeroplane mode</string>
+    <string name="refreshed_tile_hotspot">Hotspot</string>
+    <string name="refreshed_tile_nfc">NFC</string>
+    <string name="refreshed_tile_night_light">Night Light</string>
+    <string name="refreshed_tile_rotate">Auto-rotate</string>
+    <string name="refreshed_tile_extra_dim">Extra dim</string>
+    <string name="refreshed_tile_ring">Ring</string>
+    <string name="refreshed_tile_vibrate">Vibrate</string>
+    <string name="refreshed_tile_silent">Silent</string>
+    <string name="refreshed_tile_badges">App icon dots</string>
+    <string name="refreshed_tile_bubbles">Bubbles</string>
+    <string name="refreshed_tile_history">History</string>
+    <string name="refreshed_tile_inversion">Invert colours</string>
+    <string name="refreshed_tile_captions">Captions</string>
+    <string name="refreshed_tile_reduce_motion">Reduce motion</string>
+    <dimen name="refreshed_tiles_bottom">12dp</dimen>
+</resources>

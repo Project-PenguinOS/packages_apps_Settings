@@ -1,0 +1,330 @@
+/*
+ * Copyright (C) 2026 The PenguinOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.android.settings.homepage;
+
+import android.content.Context;
+import android.util.ArrayMap;
+
+import androidx.annotation.DrawableRes;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
+
+import com.android.settings.R;
+
+import java.util.Map;
+
+/** Row icons and quick tiles for the Settings subpages. */
+public final class RefreshedPages {
+
+    private static final int TILES_ORDER = -2000;
+
+    private static final Map<String, Integer> ICONS = new ArrayMap<>();
+    static {
+        ICONS.put("cellular_security_network_internet", R.drawable.refreshed_ic_shield);
+        ICONS.put("bluetooth_timeout", R.drawable.refreshed_ic_clock);
+        ICONS.put("connection_preferences", R.drawable.refreshed_ic_devices);
+        ICONS.put("uwb_settings", R.drawable.ic_frequency_antenna);
+        ICONS.put("dual_audio_enabled", R.drawable.ic_media_stream);
+        ICONS.put("all_app_infos", R.drawable.ic_apps);
+        ICONS.put("default_apps", R.drawable.ic_star_24dp);
+        ICONS.put("cloned_apps", R.drawable.ic_storage_apps);
+        ICONS.put("app_lock_settings", R.drawable.ic_lock);
+        ICONS.put("contacts_storage", R.drawable.ic_person);
+        ICONS.put("hibernated_apps", R.drawable.ic_history);
+        ICONS.put("app_battery_usage", R.drawable.refreshed_ic_battery);
+        ICONS.put("special_access", R.drawable.ic_admin_panel_settings);
+        ICONS.put("aspect_ratio_apps", R.drawable.ic_app_aspect_ratio_fullscreen);
+        ICONS.put("all_notifications", R.drawable.ic_apps);
+        ICONS.put("notification_history", R.drawable.ic_history);
+        ICONS.put("summarization_notifications_preference", R.drawable.ic_article);
+        ICONS.put("bundle_notifications_preference", R.drawable.ic_inbox_24dp);
+        ICONS.put("conversations", R.drawable.ic_chat_bubble_24dp);
+        ICONS.put("notification_bubbles", R.drawable.ic_create_bubble);
+        ICONS.put("notification_access", R.drawable.ic_check_list_24dp);
+        ICONS.put("lock_screen_notifications", R.drawable.ic_lock);
+        ICONS.put("lock_screen_notifications_page", R.drawable.ic_lock);
+        ICONS.put("lock_screen_redact", R.drawable.refreshed_ic_eye);
+        ICONS.put("lock_screen_work_redact", R.drawable.ic_enterprise);
+        ICONS.put("notification_lockscreen_bypass", R.drawable.ic_lock_open_24dp);
+        ICONS.put("polite_notifications_preference", R.drawable.ic_ring_volume);
+        ICONS.put("lock_screen_notif_minimalism", R.drawable.ic_notification_min);
+        ICONS.put("lock_screen_show_only_unseen_notifs", R.drawable.refreshed_ic_eye);
+        ICONS.put("flash_notifications_preference", R.drawable.ic_flash_notification);
+        ICONS.put("app_and_notif_cell_broadcast_settings", R.drawable.refreshed_ic_sos);
+        ICONS.put("shade_panels_settings", R.drawable.refreshed_ic_sliders);
+        ICONS.put("silent_icons", R.drawable.ic_notification_silence);
+        ICONS.put("show_snooze_options", R.drawable.refreshed_ic_clock);
+        ICONS.put("notification_badging", R.drawable.refreshed_ic_bell);
+        ICONS.put("notification_pulse", R.drawable.ic_lightbulb_outline_24);
+        ICONS.put("notification_assistant", R.drawable.ic_battery_tips_lightbulb);
+        ICONS.put("brightness", R.drawable.refreshed_ic_sun);
+        ICONS.put("auto_brightness_entry", R.drawable.refreshed_ic_adaptive);
+        ICONS.put("hdr_preference", R.drawable.ic_contrast_high);
+        ICONS.put("outdoor_mode", R.drawable.ic_battery_tips_lightbulb);
+        ICONS.put("reduce_bright_colors_preference", R.drawable.refreshed_ic_dim);
+        ICONS.put("lockscreen_from_display_settings", R.drawable.ic_lock);
+        ICONS.put("ambient_display_always_on_screen", R.drawable.ic_settings_aod);
+        ICONS.put("fold_lock_behavior", R.drawable.ic_device_locked_24dp);
+        ICONS.put("screen_timeout", R.drawable.refreshed_ic_clock);
+        ICONS.put("pocket_judge", R.drawable.refreshed_ic_phone);
+        ICONS.put("dark_ui_mode", R.drawable.refreshed_ic_dark);
+        ICONS.put("text_reading_options", R.drawable.refreshed_ic_font);
+        ICONS.put("icon_manager", R.drawable.refreshed_ic_styles);
+        ICONS.put("density", R.drawable.ic_find_in_page_24px);
+        ICONS.put("night_display", R.drawable.ic_settings_night_display);
+        ICONS.put("color_mode", R.drawable.refreshed_ic_palette);
+        ICONS.put("color_contrast", R.drawable.ic_contrast_standard);
+        ICONS.put("auto_rotate", R.drawable.refreshed_ic_rotate);
+        ICONS.put("device_state_auto_rotate", R.drawable.refreshed_ic_rotate);
+        ICONS.put("screen_resolution", R.drawable.refreshed_ic_screen);
+        ICONS.put("screen_refresh_rate", R.drawable.ic_refresh);
+        ICONS.put("display_white_balance", R.drawable.refreshed_ic_invert);
+        ICONS.put("show_operator_name", R.drawable.ic_sim_card);
+        ICONS.put("screensaver", R.drawable.refreshed_ic_wonderland);
+        ICONS.put("camera_gesture", R.drawable.ic_settings_camera);
+        ICONS.put("lift_to_wake", R.drawable.ic_hand_gesture);
+        ICONS.put("blur_settings", R.drawable.ic_blur);
+        ICONS.put("display_cutout_force_fullscreen_settings", R.drawable.refreshed_ic_edge);
+        ICONS.put("media_output", R.drawable.ic_media_output);
+        ICONS.put("take_call_on_output", R.drawable.ic_phone);
+        ICONS.put("power_off_alarm_enabled", R.drawable.ic_zen_mode_sound_alarms);
+        ICONS.put("vibration_and_haptics", R.drawable.refreshed_ic_vibrate);
+        ICONS.put("vibration_pattern", R.drawable.refreshed_ic_vibrate);
+        ICONS.put("custom_vibration_pattern", R.drawable.refreshed_ic_sliders);
+        ICONS.put("notification_vibration_pattern", R.drawable.refreshed_ic_vibrate);
+        ICONS.put("custom_notification_vibration_pattern", R.drawable.refreshed_ic_sliders);
+        ICONS.put("phone_ringtone", R.drawable.ic_ring_volume);
+        ICONS.put("ringtone2", R.drawable.ic_ring_volume);
+        ICONS.put("notification_ringtone", R.drawable.refreshed_ic_bell);
+        ICONS.put("alarm_ringtone", R.drawable.ic_zen_mode_sound_alarms);
+        ICONS.put("bt_wired_coplay_enabled", R.drawable.ic_media_stream);
+        ICONS.put("spatial_audio_summary", R.drawable.ic_spatial_audio);
+        ICONS.put("media_controls", R.drawable.ic_zen_mode_sound_media);
+        ICONS.put("gesture_prevent_ringing_sound", R.drawable.ic_ring_volume_off);
+        ICONS.put("dtmf_tone", R.drawable.ic_apps);
+        ICONS.put("lockscreen_sounds_enabled", R.drawable.ic_lock);
+        ICONS.put("charging_sounds_enabled", R.drawable.ic_battery_charging_full);
+        ICONS.put("dock_sounds_enabled", R.drawable.ic_volume_up_24dp);
+        ICONS.put("sound_effects_enabled", R.drawable.ic_gesture_24px);
+        ICONS.put("vibrate_icon", R.drawable.ic_volume_ringer_vibrate);
+        ICONS.put("dock_audio_media", R.drawable.ic_zen_mode_sound_media);
+        ICONS.put("boot_sounds", R.drawable.refreshed_ic_phone);
+        ICONS.put("emergency_tone", R.drawable.refreshed_ic_sos);
+        ICONS.put("sound_work_settings", R.drawable.ic_enterprise);
+        ICONS.put("additional_system_update_settings", R.drawable.ic_refresh);
+        ICONS.put("assisted_gps", R.drawable.ic_settings_gps);
+        ICONS.put("managed_profile_location_switch", R.drawable.ic_enterprise);
+        ICONS.put("private_profile_location_switch", R.drawable.ic_private_space_icon);
+        ICONS.put("app_level_permissions", R.drawable.ic_apps);
+        ICONS.put("location_services", R.drawable.ic_settings_gps);
+        ICONS.put("default_autofill_main", R.drawable.ic_password);
+        ICONS.put("auto_sync_account_data", R.drawable.ic_sync);
+        ICONS.put("auto_sync_work_account_data", R.drawable.ic_enterprise);
+        ICONS.put("auto_sync_personal_account_data", R.drawable.ic_person);
+        ICONS.put("accessibility_shortcuts_preference_screen", R.drawable.ic_gesture_24px);
+        ICONS.put("tts_settings_preference", R.drawable.ic_volume_up_24dp);
+        ICONS.put("unlock_set_or_change", R.drawable.ic_lock);
+        ICONS.put("fingerprint_settings", R.drawable.ic_fingerprint);
+        ICONS.put("face_settings", R.drawable.ic_face);
+        ICONS.put("biometric_settings", R.drawable.ic_fingerprint);
+        ICONS.put("security_advanced_settings", R.drawable.refreshed_ic_sliders);
+        ICONS.put("content_protection_preference", R.drawable.refreshed_ic_shield);
+        ICONS.put("manage_device_admin", R.drawable.ic_admin_panel_settings);
+        ICONS.put("sim_lock_settings", R.drawable.ic_sim_card);
+        ICONS.put("encryption_and_credential", R.drawable.ic_vpn_key);
+        ICONS.put("manage_trust_agents", R.drawable.ic_guarantee);
+        ICONS.put("screen_pinning_settings", R.drawable.ic_pin_outline);
+        ICONS.put("memtag_page", R.drawable.ic_settings_memory);
+        ICONS.put("privacy_accessibility_usage", R.drawable.refreshed_ic_access);
+        ICONS.put("privacy_permissions_usage", R.drawable.refreshed_ic_eye);
+        ICONS.put("privacy_manage_perms", R.drawable.ic_apps);
+        ICONS.put("privacy_app_function_access", R.drawable.refreshed_ic_styles);
+        ICONS.put("privacy_app_data_sharing_updates", R.drawable.ic_share);
+        ICONS.put("privacy_camera_toggle", R.drawable.ic_settings_camera);
+        ICONS.put("privacy_mic_toggle", R.drawable.ic_settings_mic);
+        ICONS.put("show_password", R.drawable.ic_password);
+        ICONS.put("show_secrets_touch", R.drawable.ic_password);
+        ICONS.put("show_secrets_physical", R.drawable.ic_settings_keyboards);
+        ICONS.put("privacy_lock_screen_notifications", R.drawable.ic_lock);
+        ICONS.put("privacy_lock_screen_notifications_page", R.drawable.ic_lock);
+        ICONS.put("privacy_media_controls_lockscreen", R.drawable.ic_zen_mode_sound_media);
+        ICONS.put("content_capture", R.drawable.ic_article);
+        ICONS.put("content_capture_custom_settings", R.drawable.ic_article);
+        ICONS.put("show_clip_access_notification", R.drawable.ic_check_list_24dp);
+        ICONS.put("wifi_tether", R.drawable.refreshed_ic_hotspot);
+        ICONS.put("usb_tether_settings", R.drawable.ic_usb);
+        ICONS.put("enable_bluetooth_tethering", R.drawable.refreshed_ic_bluetooth);
+        ICONS.put("enable_ethernet_tethering", R.drawable.ic_settings_ethernet);
+        ICONS.put("tethering_allow_vpn_upstreams", R.drawable.ic_vpn_key);
+        ICONS.put("apps_language_in_more_language_settings", R.drawable.ic_apps);
+        ICONS.put("speech_preference", R.drawable.ic_settings_mic);
+        ICONS.put("terms_of_address_in_more_language_settings", R.drawable.ic_person);
+        ICONS.put("region_preference", R.drawable.refreshed_ic_globe);
+        ICONS.put("temperature_preference", R.drawable.refreshed_ic_sun);
+        ICONS.put("key_measurement_system", R.drawable.refreshed_ic_sliders);
+        ICONS.put("first_day_of_week_preference", R.drawable.refreshed_ic_calendar);
+        ICONS.put("numbering_system_preference", R.drawable.refreshed_ic_font);
+        ICONS.put("auto_time", R.drawable.ic_settings_date_time);
+        ICONS.put("date", R.drawable.refreshed_ic_calendar);
+        ICONS.put("time", R.drawable.ic_settings_date_time);
+        ICONS.put("auto_zone", R.drawable.refreshed_ic_globe);
+        ICONS.put("location_time_zone_detection", R.drawable.refreshed_ic_pin);
+        ICONS.put("timezone", R.drawable.refreshed_ic_globe);
+        ICONS.put("home_time_zone", R.drawable.ic_home);
+        ICONS.put("24_hour", R.drawable.refreshed_ic_clock);
+        ICONS.put("time_zone_change_notifications", R.drawable.refreshed_ic_bell);
+        ICONS.put("time_zone_offset_change_notification", R.drawable.refreshed_ic_bell);
+        ICONS.put("time_feedback", R.drawable.ic_feedback);
+        ICONS.put("gesture_swipe_down_fingerprint_input_summary", R.drawable.ic_fingerprint);
+        ICONS.put("gesture_double_tap_power_input_summary", R.drawable.ic_settings_camera);
+        ICONS.put("power_button_torch_summary", R.drawable.ic_settings_flashlight);
+        ICONS.put("gesture_double_twist_input_summary", R.drawable.ic_settings_camera);
+        ICONS.put("gesture_one_handed", R.drawable.ic_hand_gesture);
+        ICONS.put("gesture_tap", R.drawable.ic_gesture_24px);
+        ICONS.put("gesture_double_tap_screen", R.drawable.ic_gesture_24px);
+        ICONS.put("gesture_pick_up_input_summary", R.drawable.refreshed_ic_phone);
+        ICONS.put("gesture_power_menu_summary", R.drawable.ic_settings_disable);
+        ICONS.put("three_finger_gesture_summary", R.drawable.ic_hand_gesture);
+        ICONS.put("volume_button_music_control_sumary", R.drawable.ic_zen_mode_sound_media);
+        ICONS.put("gesture_prevent_ringing_summary", R.drawable.ic_ring_volume_off);
+        ICONS.put("bluetooth_auto_on_settings_toggle", R.drawable.refreshed_ic_bluetooth);
+        ICONS.put("bluetooth_screen_bt_pair_rename_devices", R.drawable.ic_edit);
+        ICONS.put("bluetooth_screen_broadcast_enable", R.drawable.ic_broadcast);
+        ICONS.put("bluetooth_screen_broadcast_pin_configure", R.drawable.ic_password);
+        ICONS.put("restrict_background", R.drawable.ic_data_saver);
+        ICONS.put("virtual_keyboard_pref", R.drawable.ic_settings_keyboards);
+        ICONS.put("physical_keyboard_pref", R.drawable.ic_settings_keyboards);
+        ICONS.put("ime_switcher_button_in_navbar_enabled", R.drawable.ic_swap_horiz);
+        ICONS.put("spellcheckers_settings", R.drawable.ic_check_24dp);
+        ICONS.put("key_user_dictionary_settings", R.drawable.ic_article);
+        ICONS.put("vibrate_input_devices", R.drawable.refreshed_ic_vibrate);
+        ICONS.put("network_reset_mobile_network_settings_pref", R.drawable.ic_network_cell);
+        ICONS.put("reset_app_prefs", R.drawable.ic_apps);
+        ICONS.put("erase_euicc_data", R.drawable.ic_sim_card);
+        ICONS.put("reset_delete_private_space", R.drawable.ic_private_space_icon);
+        ICONS.put("factory_reset", R.drawable.ic_delete);
+        ICONS.put("manage_external_storage", R.drawable.refreshed_ic_storage);
+        ICONS.put("computer_control_automation", R.drawable.refreshed_ic_devices);
+        ICONS.put("interact_across_profiles", R.drawable.ic_enterprise);
+        ICONS.put("device_administrators", R.drawable.ic_admin_panel_settings);
+        ICONS.put("system_alert_window_app_list", R.drawable.ic_create_bubble);
+        ICONS.put("zen_access", R.drawable.refreshed_ic_dnd);
+        ICONS.put("media_management_apps", R.drawable.ic_photo_library);
+        ICONS.put("write_settings_apps", R.drawable.refreshed_ic_sliders);
+        ICONS.put("media_routing_control", R.drawable.ic_cast_24dp);
+        ICONS.put("use_full_screen_intent", R.drawable.ic_app_aspect_ratio_fullscreen);
+        ICONS.put("write_system_preferences", R.drawable.refreshed_ic_sliders);
+        ICONS.put("picture_in_picture", R.drawable.refreshed_ic_screen);
+        ICONS.put("premium_sms", R.drawable.ic_sms);
+        ICONS.put("data_saver", R.drawable.ic_data_saver);
+        ICONS.put("long_background_tasks", R.drawable.ic_history);
+        ICONS.put("manage_external_sources", R.drawable.ic_settings_install);
+        ICONS.put("alarms_and_reminders", R.drawable.ic_zen_mode_sound_alarms);
+        ICONS.put("special_app_usage_access", R.drawable.refreshed_ic_eye);
+        ICONS.put("access_hid", R.drawable.ic_settings_keyboards);
+        ICONS.put("change_wifi_state", R.drawable.refreshed_ic_wifi);
+        ICONS.put("turn_screen_on", R.drawable.refreshed_ic_sun);
+        ICONS.put("special_access_more", R.drawable.refreshed_ic_styles);
+        ICONS.put("change_nfc_tag_apps_state", R.drawable.ic_nfc);
+        ICONS.put("smart_battery_manager", R.drawable.refreshed_ic_adaptive);
+        ICONS.put("battery_usage_summary", R.drawable.refreshed_ic_battery);
+        ICONS.put("battery_saver_summary", R.drawable.refreshed_ic_saver);
+        ICONS.put("charging_control", R.drawable.ic_battery_charging_full);
+        ICONS.put("charging_speed", R.drawable.ic_battery_charging_full);
+        ICONS.put("billing_preference", R.drawable.refreshed_ic_calendar);
+        ICONS.put("data_usage_enable", R.drawable.ic_network_cell);
+        ICONS.put("data_usage_enable1", R.drawable.ic_network_cell);
+        ICONS.put("data_usage_enable2", R.drawable.ic_network_cell);
+        ICONS.put("nfc_payment", R.drawable.ic_settings_nfc_payment);
+        ICONS.put("nfc_secure_settings", R.drawable.refreshed_ic_shield);
+        ICONS.put("privacy_controls_page", R.drawable.refreshed_ic_sliders);
+        ICONS.put("private_space", R.drawable.ic_private_space_icon);
+        ICONS.put("safety_center_more_security_privacy", R.drawable.refreshed_ic_shield);
+        ICONS.put("default_payment_app", R.drawable.ic_settings_nfc_payment);
+        ICONS.put("toggle_nfc", R.drawable.ic_nfc);
+        ICONS.put("captioning_appearance", R.drawable.refreshed_ic_font);
+        ICONS.put("captioning_more_options", R.drawable.refreshed_ic_sliders);
+        ICONS.put("enable_guest_calling", R.drawable.ic_phone);
+        ICONS.put("remove_guest_on_exit", R.drawable.ic_delete);
+        ICONS.put("user_settings_add_users_when_locked", R.drawable.ic_lock);
+        ICONS.put("cellular_data_usage", R.drawable.ic_settings_data_usage);
+        ICONS.put("wifi_data_usage", R.drawable.refreshed_ic_wifi);
+        ICONS.put("dashboard_tile_pref_com.google.android.apps.wellbeing.home.AppsNotificationSettingsActivity", R.drawable.refreshed_ic_clock);
+        ICONS.put("dashboard_tile_pref_com.libremobileos.sidebar.ui.sidebar.SidebarSettingsActivity", R.drawable.refreshed_ic_edge);
+        ICONS.put("dashboard_tile_pref_com.android.settings.backup.UserBackupSettingsActivity", R.drawable.refreshed_ic_cloud);
+        ICONS.put("dashboard_tile_pref_com.google.android.apps.miphone.aiai.translate.settings.settingsui.AutoTranslateSettingPreferenceActivity", R.drawable.ic_settings_languages);
+        ICONS.put("dashboard_tile_pref_com.google.android.settings.intelligence.modules.routines.impl.configuration.RoutinesSettingsActivity", R.drawable.refreshed_ic_adaptive);
+        ICONS.put("dashboard_tile_pref_com.google.android.apps.miphone.aiai.captions.settingsui.settingsactivity.CaptionsSettingsActivity", R.drawable.refreshed_ic_captions);
+        ICONS.put("install_other_apps", R.drawable.ic_settings_install);
+        ICONS.put("system_alert_window", R.drawable.ic_create_bubble);
+        ICONS.put("hibernation_switch", R.drawable.ic_history);
+        ICONS.put("app_info_store", R.drawable.ic_menu_play_store);
+        ICONS.put("battery_saver_rr_switch", R.drawable.ic_refresh);
+        ICONS.put("battery_saver_schedule", R.drawable.refreshed_ic_calendar);
+        ICONS.put("battery_saver_sticky", R.drawable.ic_battery_charging_full);
+        ICONS.put("theme", R.drawable.refreshed_ic_styles);
+        ICONS.put("install_credentials", R.drawable.ic_vpn_key);
+        ICONS.put("wifi_cellular_data_fallback", R.drawable.ic_swap_horiz);
+        ICONS.put("wifi_direct", R.drawable.refreshed_ic_wifi);
+        ICONS.put("wifi_allow_wep_networks", R.drawable.refreshed_ic_shield);
+        ICONS.put("system_black_theme", R.drawable.refreshed_ic_dark);
+        ICONS.put("main_toggle_ethernet", R.drawable.ic_settings_ethernet);
+        ICONS.put("stylus_handwriting", R.drawable.ic_edit);
+        ICONS.put("all_services_settings", R.drawable.refreshed_ic_styles);
+        ICONS.put("app_language_setting", R.drawable.ic_settings_languages);
+        ICONS.put("app_settings_link", R.drawable.refreshed_ic_sliders);
+        ICONS.put("battery", R.drawable.refreshed_ic_battery);
+        ICONS.put("data_settings", R.drawable.ic_settings_data_usage);
+        ICONS.put("default_browser", R.drawable.refreshed_ic_globe);
+        ICONS.put("default_emergency_app", R.drawable.refreshed_ic_sos);
+        ICONS.put("default_home", R.drawable.ic_home);
+        ICONS.put("default_phone_app", R.drawable.ic_phone);
+        ICONS.put("default_sms_app", R.drawable.ic_sms);
+        ICONS.put("instant_app_launch_supported_domain_urls", R.drawable.ic_link_24dp);
+        ICONS.put("manage_agent_app_function_access_settings", R.drawable.refreshed_ic_adaptive);
+        ICONS.put("manage_target_app_function_access_settings", R.drawable.refreshed_ic_adaptive);
+        ICONS.put("notification_settings", R.drawable.refreshed_ic_bell);
+        ICONS.put("permission_settings", R.drawable.refreshed_ic_shield);
+        ICONS.put("preferred_settings", R.drawable.ic_open_in_new);
+        ICONS.put("storage_settings", R.drawable.refreshed_ic_storage);
+        ICONS.put("time_spent_in_app", R.drawable.refreshed_ic_clock);
+        ICONS.put("shared_data", R.drawable.ic_share);
+        ICONS.put("auto_sync_private_account_data", R.drawable.ic_private_space_icon);
+        ICONS.put("main_toggle_wifi", R.drawable.refreshed_ic_wifi);
+        ICONS.put("configure_network_settings", R.drawable.refreshed_ic_sliders);
+        ICONS.put("non_carrier_data_usage", R.drawable.ic_settings_data_usage);
+        ICONS.put("saved_networks", R.drawable.ic_check_list_24dp);
+        ICONS.put("night_display_auto_mode", R.drawable.refreshed_ic_calendar);
+        ICONS.put("night_display_start_time", R.drawable.refreshed_ic_clock);
+        ICONS.put("night_display_end_time", R.drawable.refreshed_ic_clock);
+        ICONS.put("dark_ui_auto_mode", R.drawable.refreshed_ic_calendar);
+        ICONS.put("dark_theme_start_time", R.drawable.refreshed_ic_clock);
+        ICONS.put("dark_theme_end_time", R.drawable.refreshed_ic_clock);
+        ICONS.put("ui_night_mode_dim_wall", R.drawable.refreshed_ic_wonderland);
+    }
+
+    private RefreshedPages() {}
+
+    public static void apply(Context context, PreferenceScreen screen) {
+        if (context == null || screen == null || !RefreshedStyle.isOn(context)) {
+            return;
+        }
+        final int[] tiles = RefreshedTilesPreference.tilesFor(context, screen.getKey());
+        if (tiles != null && screen.findPreference(RefreshedTilesPreference.KEY) == null) {
+            final RefreshedTilesPreference pref =
+                    new RefreshedTilesPreference(screen.getContext(), tiles);
+            pref.setOrder(TILES_ORDER);
+            screen.addPreference(pref);
+        }
+    }
+
+    @DrawableRes
+    static int iconFor(Preference pref) {
+        final Integer icon = pref == null || pref.getKey() == null ? null
+                : ICONS.get(pref.getKey());
+        return icon != null ? icon : 0;
+    }
+}

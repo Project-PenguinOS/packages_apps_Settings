@@ -494,6 +494,7 @@ public abstract class DashboardFragment extends SettingsPreferenceFragment
         displayResourceTiles();
 
         refreshDashboardTiles(tag);
+        com.android.settings.homepage.RefreshedPages.apply(getContext(), getPreferenceScreen());
 
         final Activity activity = getActivity();
         if (activity != null) {
