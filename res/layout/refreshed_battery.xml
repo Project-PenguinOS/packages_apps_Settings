@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="16dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/refreshed_cw_single"
+        android:orientation="vertical"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="22dp">
+
+        <TextView
+            android:id="@+id/refreshed_batt_pct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:textSize="48sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:fontFamily="@*android:string/config_headlineFontFamilyMedium" />
+
+        <TextView
+            android:id="@+id/refreshed_batt_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            style="@style/refreshed_title"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_bar"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/refreshed_track">
+
+            <View
+                android:id="@+id/refreshed_batt_bar_fill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/refreshed_bar"
+                android:backgroundTint="@color/refreshed_accent" />
+
+            <View
+                android:id="@+id/refreshed_batt_bar_rest"
+                android:layout_width="0dp"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/refreshed_batt_tip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/refreshed_cw_single"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_tip_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_tip_title"
+                style="@style/refreshed_title" />
+
+            <TextView
+                android:id="@+id/refreshed_batt_tip_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_summary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/refreshed_batt_tip_text"
+            style="@style/refreshed_summary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="14dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="10dp"
+        android:text="@string/refreshed_batt_daily_title"
+        style="@style/refreshed_label" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/refreshed_cw_single"
+        android:orientation="vertical"
+        android:paddingTop="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:id="@+id/refreshed_batt_insight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_title"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/refreshed_batt_compare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="40dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/refreshed_batt_average"
+                        style="@style/refreshed_summary" />
+
+                    <TextView
+                        android:id="@+id/refreshed_batt_average"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="28sp"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:fontFamily="@*android:string/config_headlineFontFamilyMedium" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/refreshed_batt_today"
+                        android:textColor="@color/refreshed_label"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/refreshed_batt_today"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="28sp"
+                        android:textColor="@color/refreshed_label"
+                        android:fontFamily="@*android:string/config_headlineFontFamilyMedium" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="18dp">
+
+                <LinearLayout
+                    android:id="@+id/refreshed_batt_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="bottom" />
+
+                <View
+                    android:id="@+id/refreshed_batt_avg_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_gravity="bottom"
+                    android:background="@color/refreshed_label"
+                    android:alpha="0.5" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/refreshed_batt_days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/refreshed_batt_apps_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="6dp"
+            android:text="@string/refreshed_batt_apps_title"
+            style="@style/refreshed_title"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_viewall_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_viewall_title"
+                style="@style/refreshed_title" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="›"
+                style="@style/refreshed_summary"
+                android:textSize="22sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/refreshed_cw_single"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_condition_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_condition_label"
+                style="@style/refreshed_title" />
+            <TextView
+                android:id="@+id/refreshed_batt_condition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_summary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+        <LinearLayout
+            android:id="@+id/refreshed_batt_health_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_health_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_health_label"
+                style="@style/refreshed_title" />
+            <TextView
+                android:id="@+id/refreshed_batt_health"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_summary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/refreshed_batt_cycles_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_cycles_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_cycles_label"
+                style="@style/refreshed_title" />
+            <TextView
+                android:id="@+id/refreshed_batt_cycles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_summary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_temp_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_temp_label"
+                style="@style/refreshed_title" />
+            <TextView
+                android:id="@+id/refreshed_batt_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/refreshed_summary"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/refreshed_cw_single"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_charging_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_charging_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingHorizontal="20dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_charging_title"
+                style="@style/refreshed_title" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="›"
+                style="@style/refreshed_summary"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_saver_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_saver"
+                style="@style/refreshed_title" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/refreshed_batt_saver_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/refreshed_batt_saver"
+                android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+                style="?attr/expressiveSwitchStyle" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:background="@color/refreshed_switch_off_track" />
+
+        <LinearLayout
+            android:id="@+id/refreshed_batt_adaptive_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refreshed_batt_adaptive"
+                style="@style/refreshed_title" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/refreshed_batt_adaptive_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/refreshed_batt_adaptive"
+                android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+                style="?attr/expressiveSwitchStyle" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

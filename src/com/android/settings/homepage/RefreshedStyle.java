@@ -102,8 +102,42 @@ public final class RefreshedStyle {
                 : 0);
     }
 
-    public static void tintHomeIcon(PreferenceViewHolder holder) {
-        tintIcon(holder, holder.itemView.getContext(), /* circle= */ false);
+    private static final java.util.Map<String, Integer> HOME_ICONS = java.util.Map.ofEntries(
+            java.util.Map.entry("top_level_connected_devices", R.drawable.refreshed_ic_devices),
+            java.util.Map.entry("tether_settings", R.drawable.refreshed_ic_hotspot),
+            java.util.Map.entry("internet_settings", R.drawable.refreshed_ic_globe),
+            java.util.Map.entry("top_level_communal", R.drawable.refreshed_ic_screen),
+            java.util.Map.entry("top_level_apps", R.drawable.refreshed_ic_styles),
+            java.util.Map.entry("top_level_notifications", R.drawable.refreshed_ic_bell),
+            java.util.Map.entry("top_level_priority_modes", R.drawable.refreshed_ic_dark),
+            java.util.Map.entry("top_level_battery", R.drawable.refreshed_ic_battery),
+            java.util.Map.entry("top_level_storage", R.drawable.refreshed_ic_storage),
+            java.util.Map.entry("top_level_sound", R.drawable.refreshed_ic_sound),
+            java.util.Map.entry("top_level_display", R.drawable.refreshed_ic_sun),
+            java.util.Map.entry("ftop_level_wallpapers", R.drawable.refreshed_ic_wonderland),
+            java.util.Map.entry("top_level_accessibility", R.drawable.refreshed_ic_access),
+            java.util.Map.entry("top_level_safety_center", R.drawable.refreshed_ic_shield),
+            java.util.Map.entry("top_level_security", R.drawable.refreshed_ic_shield),
+            java.util.Map.entry("top_level_privacy", R.drawable.refreshed_ic_eye),
+            java.util.Map.entry("top_level_location", R.drawable.refreshed_ic_pin),
+            java.util.Map.entry("top_level_emergency", R.drawable.refreshed_ic_sos),
+            java.util.Map.entry("top_level_accounts", R.drawable.refreshed_ic_person),
+            java.util.Map.entry("top_level_accounts_and_backup", R.drawable.refreshed_ic_cloud),
+            java.util.Map.entry("top_level_system", R.drawable.refreshed_ic_sliders),
+            java.util.Map.entry("top_level_about_device", R.drawable.refreshed_ic_phone),
+            java.util.Map.entry("top_level_support", R.drawable.refreshed_ic_help));
+
+    public static void tintHomeIcon(PreferenceViewHolder holder, Preference preference) {
+        final Integer res = preference != null ? HOME_ICONS.get(preference.getKey()) : null;
+        final View view = holder.findViewById(android.R.id.icon);
+        if (res != null && view instanceof ImageView) {
+            final ImageView icon = (ImageView) view;
+            icon.setImageResource(res);
+            icon.setImageTintList(ColorStateList.valueOf(
+                    icon.getContext().getColor(R.color.refreshed_icon)));
+            return;
+        }
+        tintIcon(holder, holder.itemView.getContext(), false);
     }
 
     private static void tintIcon(PreferenceViewHolder holder, Context context, boolean circle) {
@@ -147,7 +181,11 @@ public final class RefreshedStyle {
         if (!(view instanceof MaterialSwitch)) {
             return;
         }
-        final MaterialSwitch sw = (MaterialSwitch) view;
+        tintSwitchView((MaterialSwitch) view);
+    }
+
+    public static void tintSwitchView(MaterialSwitch sw) {
+        final Context context = sw.getContext();
         final int[][] states = {{android.R.attr.state_checked}, {}};
         sw.setTrackTintList(new ColorStateList(states, new int[] {
                 context.getColor(R.color.refreshed_accent),

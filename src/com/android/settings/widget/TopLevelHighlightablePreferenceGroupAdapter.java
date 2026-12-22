@@ -108,7 +108,8 @@ public class TopLevelHighlightablePreferenceGroupAdapter extends PreferenceGroup
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
         if (mRefreshed) {
-            com.android.settings.homepage.RefreshedStyle.tintHomeIcon(holder);
+            com.android.settings.homepage.RefreshedStyle.tintHomeIcon(holder,
+                    getItem(position));
         }
     }
 

@@ -145,6 +145,15 @@ public class PowerUsageSummary extends PowerUsageBase
 
         mBatteryUtils = BatteryUtils.getInstance(getContext());
 
+        if (com.android.settings.homepage.RefreshedStyle.isOn(getContext())) {
+            final com.android.settings.homepage.RefreshedBatteryPreference refreshed =
+                    new com.android.settings.homepage.RefreshedBatteryPreference(getPrefContext());
+            getPreferenceScreen().addPreference(refreshed);
+            refreshed.setLinks(findPreference("battery_usage_summary"),
+                    findPreference("charging_control"));
+            hideStockHeader();
+        }
+
         if (Utils.isBatteryPresent(getContext())) {
             restartBatteryInfoLoader();
         } else {
@@ -278,6 +287,21 @@ public class PowerUsageSummary extends PowerUsageBase
         return R.string.help_url_battery;
     }
 
+    private void hideStockHeader() {
+        final Preference header = findPreference("battery_header");
+        if (header != null) header.setVisible(false);
+        final Preference headerText = findPreference("battery_header_text");
+        if (headerText != null) headerText.setVisible(false);
+        final Preference saver = findPreference("battery_saver_summary");
+        if (saver != null) saver.setVisible(false);
+        final Preference smart = findPreference("smart_battery_manager");
+        if (smart != null) smart.setVisible(false);
+        final Preference usage = findPreference("battery_usage_summary");
+        if (usage != null) usage.setVisible(false);
+        final Preference charging = findPreference("charging_control");
+        if (charging != null) charging.setVisible(false);
+    }
+
     protected void refreshUi(@BatteryUpdateType int refreshType) {
         final Context context = getContext();
         if (context == null) {
@@ -296,6 +320,9 @@ public class PowerUsageSummary extends PowerUsageBase
         }
         // reload BatteryInfo and updateUI
         restartBatteryInfoLoader();
+        if (com.android.settings.homepage.RefreshedStyle.isOn(getContext())) {
+            hideStockHeader();
+        }
     }
 
     @VisibleForTesting

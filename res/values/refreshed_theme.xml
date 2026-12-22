@@ -6,5 +6,7 @@
         <item name="android:colorBackground">@color/refreshed_bg</item>
         <item name="android:colorAccent">@color/refreshed_accent</item>
         <item name="android:colorControlActivated">@color/refreshed_accent</item>
+        <item name="colorSurface">@color/refreshed_bg</item>
+        <item name="colorSurfaceContainer">@color/refreshed_bg</item>
     </style>
 </resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The PenguinOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="refreshed_batt_saver">Battery saver</string>
+    <string name="refreshed_batt_adaptive">Adaptive battery</string>
+    <string name="refreshed_batt_power_title">Power</string>
+    <string name="refreshed_batt_health_title">Health</string>
+    <string name="refreshed_batt_daily_title">Daily usage</string>
+    <string name="refreshed_batt_apps_title">App and system activity</string>
+    <string name="refreshed_batt_average">Average</string>
+    <string name="refreshed_batt_today">Today</string>
+    <string name="refreshed_batt_insight_more">You\'re using more battery today than you usually do by %1$s.</string>
+    <string name="refreshed_batt_insight_less">You\'re using less battery today than you usually do by %1$s.</string>
+    <string name="refreshed_batt_insight_same">Today\'s battery use is about the same as usual by %1$s.</string>
+    <string name="refreshed_batt_insight_none">Your daily usage will show here after a day of use.</string>
+    <string name="refreshed_batt_tip_title">Screen timeout</string>
+    <string name="refreshed_batt_tip_text">Your screen stays on for a long time. You can save battery by shortening it.</string>
+    <string name="refreshed_batt_condition_label">Battery health</string>
+    <string name="refreshed_batt_health_label">Maximum capacity</string>
+    <string name="refreshed_batt_cycles_label">Charge cycles</string>
+    <string name="refreshed_batt_temp_label">Temperature</string>
+    <string name="refreshed_batt_good">Good</string>
+    <string name="refreshed_batt_overheat">Overheating</string>
+    <string name="refreshed_batt_cold">Too cold</string>
+    <string name="refreshed_batt_dead">Needs service</string>
+    <string name="refreshed_batt_over_voltage">Over voltage</string>
+    <string name="refreshed_batt_unknown_health">Unknown</string>
+    <string name="refreshed_batt_charging">Charging</string>
+    <string name="refreshed_batt_charging_full_in">Charging · full in %1$s</string>
+    <string name="refreshed_batt_full">Fully charged</string>
+    <string name="refreshed_batt_left">About %1$s left</string>
+    <string name="refreshed_batt_unknown">On battery</string>
+    <string name="refreshed_batt_days_hours">%1$d d %2$d h</string>
+    <string name="refreshed_batt_hours_minutes">%1$d h %2$d min</string>
+    <string name="refreshed_batt_minutes">%1$d min</string>
+    <string name="refreshed_batt_temp_value">%1$.1f °C</string>
+    <string name="refreshed_batt_never">Never</string>
+    <string name="refreshed_batt_viewall_title">View all battery usage</string>
+    <string name="refreshed_batt_charging_title">Charging</string>
+</resources>

@@ -210,6 +210,19 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     }
 
     @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        if (com.android.settings.homepage.RefreshedStyle.isOn(this)) {
+            final View toolbar = findViewById(getResources().getIdentifier(
+                    "collapsing_toolbar", "id", getPackageName()));
+            if (toolbar instanceof com.google.android.material.appbar.CollapsingToolbarLayout) {
+                ((com.google.android.material.appbar.CollapsingToolbarLayout) toolbar)
+                        .setContentScrimColor(getColor(R.color.refreshed_bg));
+            }
+        }
+    }
+
+    @Override
     public void setContentView(@LayoutRes int layoutResID) {
         final ViewGroup parent = findViewById(R.id.content_frame);
         if (parent != null) {
